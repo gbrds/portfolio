@@ -1,20 +1,22 @@
 import React from "react";
 import Navbar from "./layout/Navbar";
 import Footer from "./layout/Footer";
-import PageBackground from "./layout/PageBackground";
 
-import { ModalProvider } from "./context/ModalContext";
 import { sections } from "./content/sections";
 
 import Hero from "./sections/Hero";
+import Experience from "./sections/Experience";
 import Projects from "./sections/Projects";
+import SchoolWork from "./sections/SchoolWork";
 import About from "./sections/About";
 import CV from "./sections/CV";
 import Contact from "./sections/Contact";
 
 const sectionComponents = {
   home: Hero,
+  experience: Experience,
   projects: Projects,
+  school: SchoolWork,
   about: About,
   cv: CV,
   contact: Contact,
@@ -22,25 +24,20 @@ const sectionComponents = {
 
 export default function App() {
   return (
-    <ModalProvider>
-      <PageBackground />
+    <div className="mx-auto max-w-[52rem] px-6">
       <Navbar />
 
-      <main className="relative z-10 flex flex-col gap-24 min-h-screen w-full">
-        {/* GLOBAL CONTENT WIDTH CONTAINER */}
-        <div className="w-full max-w-6xl mx-auto px-4 md:px-6">
-          {sections.map(
-            (sec) =>
-              sec.enabled &&
-              React.createElement(sectionComponents[sec.id], {
-                key: sec.id,
-              })
-          )}
-        </div>
+      <main className="fade-in">
+        {sections.map(
+          (sec) =>
+            sec.enabled &&
+            React.createElement(sectionComponents[sec.id], {
+              key: sec.id,
+            })
+        )}
       </main>
 
       <Footer />
-    </ModalProvider>
+    </div>
   );
 }
-

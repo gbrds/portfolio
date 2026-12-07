@@ -1,9 +1,9 @@
-export default function SectionWrapper({ id, children, className = "" }) {
+export default function SectionWrapper({ id, title, children }) {
   return (
-    <section
-      id={id}
-      className={`w-full mx-auto max-w-6xl px-4 md:px-6 mb-32 ${className}`}
-    >
+    <section id={id} aria-labelledby={`${id}-title`} className="mt-16 scroll-mt-4 md:mt-24">
+      <h2 id={`${id}-title`} className="mb-8 text-2xl">
+        {title}
+      </h2>
       {children}
     </section>
   );
